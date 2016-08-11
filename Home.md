@@ -7,6 +7,7 @@ Welcome to the BeePasture wiki!
 
 # BeePasture Documentation
 * [[Concept]] 基本概念
+* [[run]] 运行
 * [[Yaml Script Syntax]]  脚本语法
 * [[Resource]] 资源
 * [[Integration with Apache Camel]] 集成apache camel
