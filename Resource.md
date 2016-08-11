@@ -17,7 +17,6 @@
 resource: 
     db: 
         url: "jdbc:jtds:sqlserver://localhost:1433/test"
-        #databaseName: test
         username: sa
         password: "12345678"
 ```
