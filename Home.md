@@ -10,6 +10,7 @@ Welcome to the BeePasture wiki!
 * [[run]] 运行
 * [[Script Syntax]]  脚本语法
 * [[Resource]] 资源
+* [[Debug]] 调试
 * [[Integration with Apache Camel]] 集成apache camel
 * [[Asynchronous]] 异步执行
 * [[Cluster Architecture]] 蜂群架构
