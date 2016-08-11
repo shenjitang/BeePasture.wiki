@@ -1,5 +1,7 @@
-# Yaml脚本
+# Yaml
+    脚本语法采用yaml格式, <a href="http://yaml.org/">yaml home</a>
+# 资源
 
-# 执行脚本
+# 数据
 
-# Http服务
+# 处理

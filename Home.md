@@ -1,11 +1,14 @@
 Welcome to the BeePasture wiki!
 
-# BeePasture 1.0
-* [[Concept]] 基本概念
-* [[Yaml Script Syntax]]  脚本语法说明
-* [[BeePasture-core]] 
-* [[BeePasture-grizzly2]] 
+# BeePasture 项目说明
+* [[BeePasture-core]] 基础版
+* [[BeePasture-camel]] camel集成版
+* [[BeePasture-grizzly2]] web容器版
 
-# BeePasture 2.0 设计中
-* [[Asynchronous run]] 异步执行
+# BeePasture Documentation
+* [[Concept]] 基本概念
+* [[Yaml Script Syntax]]  脚本语法
+* [[Resource]] 资源
+* [[Integration with Apache Camel]] 集成apache camel
+* [[Asynchronous]] 异步执行
 * [[Cluster Architecture]] 集群架构
