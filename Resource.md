@@ -9,8 +9,8 @@
 > ......
 
 
-## 在resource块中声明
-资源可以在需要用到的地方直接以uri的格式声明，也可以在resource块中声明。 在resource块中声明的作用有两个
+## 在resource键中声明
+资源可以在需要用到的地方直接以uri的格式声明，也可以在resource键中声明。 在resource键中声明的作用有两个
 * 可以命名资源（key），在需要用到的地方可以直接使用名字来引用。
 * 如果资源需要在uri之外声明额外的参数，或者不愿意在uri中声明参数。比如：
 ```
@@ -22,13 +22,12 @@ resource:
 ```
 ## 参数
 resource 的参数分为声明参数，读取时参数和写入是参数三种。
-- 声明参数是静态的在声明资源时定义的参数，比如jdbc资源的username和password.
-- *读取时参数*是在读取资源时用的参数，在gather键下的param键下指定。比如下边对资源db的读取需要参数指定*读取时参数*：sql。
+- *声明时参数*是静态的在声明资源时定义的参数，比如jdbc资源的username和password.
+- *读取时参数*是在读取资源时用的参数，在gather键下直接指定。比如下边对资源db的读取需要参数指定*读取时参数*：sql。
 ```
 gather:
     - url: db
-      param: 
-          sql: "select * from hello_man"
+      sql: "select * from hello_man"
 ```
 - *写入时参数*是在往资源中写入时用的参数，在指定resource或resource名称引用的同级指定。比如下边对资源db的写入需要参数指定*写入时参数*：sql。
 ```
@@ -57,7 +56,12 @@ persist:
 > sql: sql语句
 ## mongodb
     mongodb://localhost:27017/test
+- 写入时参数：
+> _id: 指定那个字段作为_id
 ## elasticsearch
+
+- 写入时参数：
+> _id: 指定那个字段作为_id
 
 ## dir
 
@@ -66,3 +70,7 @@ persist:
 ## excel
 
 ## camel
+对apache camel进行访问。
+- *声明时参数*
+    url: camelContext:camel_content_file_name.xml
+uri的schema是camelContext。SchemeSpecificPart（schema:后边的部分）为apache camel的声明文件的文件名。如果不写，程序会自动构造一个缺省的CamelContext。

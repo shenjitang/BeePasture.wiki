@@ -8,8 +8,8 @@ Welcome to the BeePasture wiki!
 # BeePasture Documentation
 * [[Concept]] 基本概念
 * [[run]] 运行
-* [[Yaml Script Syntax]]  脚本语法
+* [[Script Syntax]]  脚本语法
 * [[Resource]] 资源
 * [[Integration with Apache Camel]] 集成apache camel
 * [[Asynchronous]] 异步执行
-* [[Cluster Architecture]] 集群架构
+* [[Cluster Architecture]] 蜂群架构
