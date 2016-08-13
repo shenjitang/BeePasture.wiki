@@ -1,10 +1,61 @@
 脚本以yaml格式书写，顶层键只有4个，分别是resource, var, gather, persist。
 
+
 # resource 资源
-    定义数据的读取源和写入点。比如jdbc, file, mongodb等。
+定义数据的读取源和写入点。比如jdbc, file, mongodb等。
 # var 数据
-    数据保存在变量中，变量没有类型，变量可以定义，也可以不定义，如果不定义，在第一次使用的时候自动生成，变量任何地方都可以使用。
+数据保存在变量中，变量没有类型，变量可以定义，也可以不定义，如果不定义，在第一次使用的时候自动生成，变量任何地方都可以使用。<br>
+数据声明：
+* 单一数据声明
+```
+var:
+    #空值声明，只声明数据名（变量名）
+    varName1: []
+    #单一数据声明
+    varName2: "value"
+```
+多数据声明(数组)，下边例子中的varName1,varName2,varName3是等价的。注意varName3的声明，固定语法：n..m someString${i}，..表示从什么到什么，可以是数字，可以是单个字符，系统会转换成多个，${i}就是前面..中范围迭代的值。
+```
+var:
+    varName1: '["var-a", "var-b", "var-c"]'
+    varName2: 
+        - var-a
+        - var-b
+        - var-c
+    varName3: "a..c var-${i}"
+```
+
 # gather 处理
-    对数据进行获取，清洗，保存。可以在这里对数据使用,xpath, jsonpath, regex, script等处理。
+对数据进行获取，清洗，保存。可以在这里对数据使用,xpath, jsonpath, regex, script等处理。
+gather的子健有除了自身需要的固有子健外，也包括url子健中资源所需要的*读取时参数*，详见Resource <br>
+gather的固有子健说明
+* url：每一个gather块，都必须有一个url。这个url的内容是可以是：资源或资源的引用，包含资源的数据变量，包含资源的数据变量的字段（这种情况数据变量用with键指定）
+* with: 当url的值为包含资源的数据变量的字段时指定数据变量。
+* exract: 清洗处理，他的值为一个数组，按顺序执行。数组中的元素是一对key:value。key的值有：xpath, jsonpath, regex, scrpit四种
+```
+gather:
+    - url: "http://36kr.com/newsflashes"
+      extract:
+          - xpath: "//body/script[4]"
+          - script: "${it.substring(10)}"
+          - script: '${it.replaceAll("[|]", "")}'
+          - jsonpath: "$.newsflashListnewsflash"
+```
+上例中对资源http://36kr.com/newsflashes进行获取，然后对获取的内容进行处理，先用xpath截取document数中的数据部分。再用script将数据中前面10个字符串删除（得到干净的数据json字符串），再将所有的|符号删除，最后通过json的key: newsflashListnewsflash获取想要的数据。
+* save: 保存数据到变量或资源中
+    ** to: 数据名或资源名。
+    ** property：将变量结构化，获取字段内容。property的值是一个map。key为字段名，value为处理取值逻辑，可以用script,regex,jsonPath,xpath。
+```
+      save: 
+          to: info
+          property: 
+              id:
+                  script:"36kr_7x24h__${it.id}"
+              publishTime: 
+                  script: "${it.published_at}"
+              ruiyunInfoSource:
+                  script: "36kr"
+```
+
 # persist 保存
-    将变量中的数据保存到指定的资源中
+将变量中的数据保存到指定的资源中
