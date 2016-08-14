@@ -67,22 +67,22 @@ persist:
     url: "dir://d:/temp?filefilter=*.xml"
 - 读取指定目录下的文件列表，列表中的成员是java.io.File的实例。
 - 声明时参数：
-* filefilter 文件名通配符过滤，可以使用逻辑运算符，|,&
-* dirfilter 目录名通配符过滤，可以使用逻辑运算符，|,&
+** filefilter 文件名通配符过滤，可以使用逻辑运算符，|,&
+** dirfilter 目录名通配符过滤，可以使用逻辑运算符，|,&
 
 ## file
     url: "file://d:/temp/cityList.txt?encoding=utf8"
 - 声明时参数：
-* encoding 编码
-* format  取值：plant|yaml|json|csv|excel|line  plant为缺省，不转格式直接读取或写入文件。 line为读取用参数，每一行为一个变量单元。
+** encoding 编码
+** format  取值：plant|yaml|json|csv|excel|line  plant为缺省，不转格式直接读取或写入文件。 line为读取用参数，每一行为一个变量单元。
 
 ## excel
     url: "exel:////d:/temp/sample.xls"
 - excel文件，目前只支持读取。读取返回类型为Map<String, List<List<String>>>。key为sheet名，value为每一行数据的列表。
 
 ## camel
-对apache camel进行访问。
+对apache camel进行访问。（详见文档：[[Integration with Apache Camel]]）
 - *声明时参数*
-    url: camelContext:camel_content_file_name.xml
+** url: camelContext:camel_content_file_name.xml
 uri的schema是camelContext。SchemeSpecificPart（schema:后边的部分）为apache camel的声明文件的文件名。如果不写，程序会自动构造一个缺省的CamelContext。
-    gather: 对于camel中component的引用和处理（实时异步）。同主key的gather。主key的gater的url，是变量或者资源，是同步执行的。这里的gather，语法和主key的一样，但url是camel的url，可以是mq,direct,seda,ftp,http,sql,mongodb,zookeeper....详见apache的手册：http://camel.apache.org/components.html
+** gather: 对于camel中component的引用和处理（实时异步）。同主key的gather。主key的gater的url，是变量或者资源，是同步执行的。这里的gather，语法和主key的一样，但url是camel的url，可以是mq,direct,seda,ftp,http,sql,mongodb,zookeeper....详见apache的手册：http://camel.apache.org/components.html
