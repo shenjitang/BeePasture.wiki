@@ -82,7 +82,7 @@ persist:
 
 ## camel
 对apache camel进行访问。（详见文档：[[Integration with Apache Camel]]）
-- *声明时参数*
+- 声明时参数 <br>
 ** url: camelContext:camel_content_file_name.xml
 uri的schema是camelContext。SchemeSpecificPart（schema:后边的部分）为apache camel的声明文件的文件名。如果不写，程序会自动构造一个缺省的CamelContext。
 ** gather: 对于camel中component的引用和处理（实时异步）。同主key的gather。主key的gater的url，是变量或者资源，是同步执行的。这里的gather，语法和主key的一样，但url是camel的url，可以是mq,direct,seda,ftp,http,sql,mongodb,zookeeper....详见apache的手册：http://camel.apache.org/components.html
