@@ -41,10 +41,10 @@ gather:
           - script: '${it.replaceAll("[|]", "")}'
           - jsonpath: "$.newsflashListnewsflash"
 ```
-上例中对资源http://36kr.com/newsflashes进行获取，然后对获取的内容进行处理，先用xpath截取document数中的数据部分。再用script将数据中前面10个字符串删除（得到干净的数据json字符串），再将所有的|符号删除，最后通过json的key: newsflashListnewsflash获取想要的数据。
+上例中对资源 http://36kr.com/newsflashes 进行获取，然后对获取的内容进行处理，先用xpath截取document数中的数据部分。再用script将数据中前面10个字符串删除（得到干净的数据json字符串），再将所有的|符号删除，最后通过json的key: newsflashListnewsflash获取想要的数据。
 * save: 保存数据到变量或资源中
-    ** to: 数据名或资源名。
-    ** property：将变量结构化，获取字段内容。property的值是一个map。key为字段名，value为处理取值逻辑，可以用script,regex,jsonPath,xpath。
+    * to: 数据名或资源名。如果用了with。这里可以填：_this。表示保存到with指定的变量中。
+    * property：将变量结构化，获取字段内容。property的值是一个map。key为字段名，value为处理取值逻辑，可以用script,regex,jsonPath,xpath。
 ```
       save: 
           to: info
@@ -56,6 +56,16 @@ gather:
               ruiyunInfoSource:
                   script: "36kr"
 ```
-
+	* [key] 这个key直接写property的名称，也就是map的key名。他的值就是key的value。可以直接写xpath表达式（缺省）。 
+		* xpath 对内容进行xpath截取。 
+                * regex 正则表达式，针对当前变量。
+                * script 脚本 变量说明
+                    * it 经过xpath定位后的网页内容
+                    * _page 通过url采集下来的原始网页
+                    * _this url的内容，如果有with语句，就是with指定的变量。
+                * extract 将regex,script,xpath,jsonpath等进行组合处理。
+                * type 指明property的类型取值有： string， int, long, double, float, date, string[], boolean
+                    * split 对于type为string[]有用，指定字符串分隔符。
+                    * format 对于type为date有用，指定日期格式，格式语法等同于java.text.SimpleDateFormat。 更近一步，对于月份日时分秒为单个数字的，可看做是前面有0,比如：2014-8-7 可以用yyyy-MM-dd来解析，不会出错。
 # persist 保存
 将变量中的数据保存到指定的资源中
