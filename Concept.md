@@ -53,6 +53,8 @@ gather:
                   script:"36kr_7x24h__${it.id}"
               publishTime: 
                   script: "${it.published_at}"
+                  type: date
+                  format: "yyyy-MM-dd hh:mm:ss"
               ruiyunInfoSource:
                   script: "36kr"
 ```
