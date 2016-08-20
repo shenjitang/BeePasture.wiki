@@ -56,7 +56,8 @@ gather:
               ruiyunInfoSource:
                   script: "36kr"
 ```
-	* [key] 这个key直接写property的名称，也就是map的key名。他的值就是key的value。可以直接写xpath表达式（缺省）。 
+property中字段后可以直接写xpath表达式，也可以有若干子key, 子key说明如下：
+* [key] 这个key直接写property的名称，也就是map的key名。他的值就是key的value。可以直接写xpath表达式（缺省）。 
 		* xpath 对内容进行xpath截取。 
                 * regex 正则表达式，针对当前变量。
                 * script 脚本 变量说明
