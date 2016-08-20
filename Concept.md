@@ -60,12 +60,12 @@ property中字段后可以直接写xpath表达式，也可以有若干子key, �
 * xpath 对内容进行xpath截取。 
 * regex 正则表达式，针对当前变量。
 * script 脚本 变量说明
-    ** it 经过xpath定位后的网页内容
-    ** _page 通过url采集下来的原始网页
-    ** _this url的内容，如果有with语句，就是with指定的变量。
-    ** extract 将regex,script,xpath,jsonpath等进行组合处理。
-    ** type 指明property的类型取值有： string， int, long, double, float, date, string[], boolean
-    ** split 对于type为string[]有用，指定字符串分隔符。
-    ** format 对于type为date有用，指定日期格式，格式语法等同于java.text.SimpleDateFormat。 更近一步，对于月份日时分秒为单个数字的，可看做是前面有0,比如：2014-8-7 可以用yyyy-MM-dd来解析，不会出错。
+    - it 经过xpath定位后的网页内容
+    - _page 通过url采集下来的原始网页
+    - _this url的内容，如果有with语句，就是with指定的变量。
+    - extract 将regex,script,xpath,jsonpath等进行组合处理。
+    - type 指明property的类型取值有： string， int, long, double, float, date, string[], boolean
+    - split 对于type为string[]有用，指定字符串分隔符。
+    - format 对于type为date有用，指定日期格式，格式语法等同于java.text.SimpleDateFormat。 更近一步，对于月份日时分秒为单个数字的，可看做是前面有0,比如：2014-8-7 可以用yyyy-MM-dd来解析，不会出错。
 # persist 保存
 将变量中的数据保存到指定的资源中
