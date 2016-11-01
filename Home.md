@@ -13,4 +13,5 @@ Welcome to the BeePasture wiki!
 * [[Debug]] 调试
 * [[Integration with Apache Camel]] 集成apache camel
 * [[Asynchronous]] 异步执行
+* [[EPL]] 对EPL的支持：集成esper
 * [[Cluster Architecture]] 蜂群架构

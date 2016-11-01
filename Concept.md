@@ -43,9 +43,15 @@ gather:
 ```
 上例中对资源 http://36kr.com/newsflashes 进行获取，然后对获取的内容进行处理，先用xpath截取document数中的数据部分。再用script将数据中前面10个字符串删除（得到干净的数据json字符串），再将所有的|符号删除，最后通过json的key: newsflashListnewsflash获取想要的数据。
 * save: 保存数据到变量或资源中
-    * to: 数据名或资源名。如果用了with。这里可以填：_this。表示保存到with指定的变量中。
+    * to: 直接写字符串，就是数据名或资源名。如果用了with。这里可以填：_this。表示保存到with指定的变量中。
+        * array 也可以写一个数组。数组中每一项都会执行。
+            * var: var name。保存到这里指定的变量（数据名）中
+            * resource: resource name。保存到这里指定的资源中
+            * filter: 过滤表达式，ture，保存，false，忽略
+        
     * property：将变量结构化，获取字段内容。property的值是一个map。key为字段名，value为处理取值逻辑，可以用script,regex,jsonPath,xpath。
-```
+save to 字符串 例子：
+``` 
       save: 
           to: info
           property: 
@@ -57,6 +63,18 @@ gather:
                   format: "yyyy-MM-dd hh:mm:ss"
               ruiyunInfoSource:
                   script: "36kr"
+```
+
+save to array 例子：
+
+```
+    save:
+      to: 
+        - var: cityList2
+          filter: '${it.length() <= 2}'
+        - var: cityList3
+          filter: '${it.length() > 2}'
+
 ```
 property中字段后可以直接写xpath表达式，也可以有若干子key, 子key说明如下：
 * xpath 对内容进行xpath截取。 
