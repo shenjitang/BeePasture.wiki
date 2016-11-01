@@ -12,8 +12,8 @@
  <br> 可以指定camel context配置文件，系统将使用这个配置文件中的camelContext。
 * 顶级key: flow
  <br> flow和gather是差不多的，区别在于url的内容。flow的url内容为camel的endpoint。意思是从这个endpoint监听数据，一有数据则马上取出处理。其处理过程，比如extract, script, regex, xpath, save等等子key和gather一样。
-* gather中每一步的子key: iterator
- <br> 没有value，用于指出是流模式（迭代）。每一条数据都直接流向下一步。
+* gathe增加新的子键: iterator
+ <br> 用于指定流模式（迭代）。每一条数据都直接流向下一步。
 
 # 举例：
 ```
