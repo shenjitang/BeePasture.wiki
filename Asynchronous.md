@@ -7,13 +7,13 @@
 异步模式是借用apache camel实现的。因为BeePasture与camel已经融合。所以可以直接使用camel的seda，mqtt等所有component。
 * 顶级key: camel
  - camel：
- - 只有key，没有value，系统会创建一个缺省的camelContext
+ <br> 只有key，没有value，系统会创建一个缺省的camelContext
  - camel: "file:camel-context.xml"
- - 可以指定camel context配置文件，系统将使用这个配置文件中的camelContext。
+ <br> 可以指定camel context配置文件，系统将使用这个配置文件中的camelContext。
 * 顶级key: flow
- - flow和gather是差不多的，区别在于url的内容。flow的url内容为camel的endpoint。意思是从这个endpoint监听数据，一有数据则马上取出处理。其处理过程，比如extract, script, regex, xpath, save等等子key和gather一样。
+ <br> flow和gather是差不多的，区别在于url的内容。flow的url内容为camel的endpoint。意思是从这个endpoint监听数据，一有数据则马上取出处理。其处理过程，比如extract, script, regex, xpath, save等等子key和gather一样。
 * gather中每一步的子key: iterator
- - 没有value，用于指出是流模式（迭代）。每一条数据都直接流向下一步。
+ <br> 没有value，用于指出是流模式（迭代）。每一条数据都直接流向下一步。
 
 # 举例：
 ```
