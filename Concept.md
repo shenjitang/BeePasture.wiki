@@ -31,7 +31,7 @@ gather的子健有除了自身需要的固有子健外，也包括url子健中�
 gather的固有子健说明
 * url：每一个gather块，都必须有一个url。这个url的内容是可以是：资源或资源的引用，包含资源的数据变量，包含资源的数据变量的字段（这种情况数据变量用with键指定）
 * with: 当url的值为包含资源的数据变量的字段时指定数据变量。
-* exract: 清洗处理，他的值为一个数组，按顺序执行。数组中的元素是一对key:value。key的值有：xpath, jsonpath, regex, scrpit四种
+* extract: 清洗处理，他的值为一个数组，按顺序执行。数组中的元素是一对key:value。key的值有：xpath, jsonpath, regex, scrpit四种
 ```
 gather:
     - url: "http://36kr.com/newsflashes"
@@ -41,7 +41,13 @@ gather:
           - script: '${it.replaceAll("[|]", "")}'
           - jsonpath: "$.newsflashListnewsflash"
 ```
-上例中对资源 http://36kr.com/newsflashes 进行获取，然后对获取的内容进行处理，先用xpath截取document数中的数据部分。再用script将数据中前面10个字符串删除（得到干净的数据json字符串），再将所有的|符号删除，最后通过json的key: newsflashListnewsflash获取想要的数据。
+上例中对资源 http://36kr.com/newsflashes 进行获取，然后对获取的内容进行处理，先用xpath截取document数中的数据部分。再用script将数据中前面10个字符串删除（得到干净的数据json字符串），再将所有的|符号删除，最后通过json的key: newsflashListnewsflash获取想要的数据。  
+
+* filter: 过滤器。值为脚本，脚本返回true，则通过，返回false则忽略。
+* marshal: 值为json, csv两种。表示将数据marshal成json或csv。
+* unmarshal: 值为json, csv两种。表示将数据从json或csv unmarshal成数据结构。
+* dataimage: 这个key不需要有值。表示下载网页的时候，网页中的图片以data:image/type;base64的形式嵌入网页中。
+
 * save: 保存数据到变量或资源中
     * to: 直接写字符串，就是数据名或资源名。如果用了with。这里可以填：_this。表示保存到with指定的变量中。
         * array 也可以写一个数组。数组中每一项都会执行。
@@ -80,9 +86,12 @@ property中字段后可以直接写xpath表达式，也可以有若干子key, �
 * xpath 对内容进行xpath截取。 
 * regex 正则表达式，针对当前变量。
 * script 脚本 变量说明
-    - it 经过xpath定位后的网页内容
-    - _page 通过url采集下来的原始网页
-    - _this url的内容，如果有with语句，就是with指定的变量。
+    - it step中的url的取值，如果url是资源，就是资源的内容，比如url是http://xxx.xx.x/，那么it就是网页的内容，在extract的处理步骤中，it是上一个步骤的处理结果。如果是direct，it就是url中指定的变量或变量的属性值（有with语句）。在property中，如果字段本身有值，it就是这个字段的值，如果没有，就是空。
+    - _page step中的url的原始取值，
+    - _this 如果有with语句，就是with指定的变量。如果url是变量，_this就是这个变量。如果url是资源，_this就是资源的名称或资源的url（也就是yaml脚本中url键的值）
+    - _item 在property外，等同与it，在property中，it会相应改变，而_item就是进入property之前处理_page的结果。
+    - _ 如果_this是一个map，那么map中会有一个特殊key“_”，这个key的内容就是_item。
+    _ _with 在有with语句的step中，等同与_this。否则无此变量。
     - extract 将regex,script,xpath,jsonpath等进行组合处理。
     - type 指明property的类型取值有： string， int, long, double, float, date, string[], boolean
     - split 对于type为string[]有用，指定字符串分隔符。
