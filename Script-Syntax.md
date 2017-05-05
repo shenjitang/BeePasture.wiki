@@ -1,3 +1,6 @@
+# Beetl (Bee Template Language)
+蜜蜂牧场采用的脚本引擎是<a href='http://www.ibeetl.com/'>Beetl</a>，两只蜜蜂的相遇纯属巧合。相关用法请参照<a href='http://www.ibeetl.com/'>Beetl官网</a>
+
 # 基本语法
 script: "name为${data.name}，当前日期：${date()}"  ,用引号包裹，可以用单引号或双引号，如果表达式中有双引号则用单引号包裹，如果表达式中有单引号则用单双号包裹，引号也可以用\转意。
 * 字符串模板中可以使用变量，变量使用语法为: ${var|express}
@@ -19,8 +22,8 @@ script: "name为${data.name}，当前日期：${date()}"  ,用引号包裹，可
  - ${smartDate(“30分钟前”)}
 
 
-## 字符串函数
-字符串函数（str函数），用法为: str.函数名(参数1，参数2，…) 举例：${str.urlEncod(it)}
+## 字符串函数str
+字符串函数（str函数），用法为: str.函数名(参数1，参数2，…) 举例：${str.urlEncod(it)}， 方法如下：
 * substring(String str, int beginIndex)
 * substring(String str, int beginIndex, int endIndex)
 * replaceAll(String str, String src, String dest)
@@ -30,3 +33,17 @@ script: "name为${data.name}，当前日期：${date()}"  ,用引号包裹，可
 * urlDecode(String str, String charset)
 * regex(String str, String regex, int n)
 * regex(String str, String regex) 
+
+## 字符串函数StringUtils   
+StringUtils是一个强大的字符串处理工具，它来自 apache common lang3 V3.2.2 。
+方法请参考 <a href="http://commons.apache.org/proper/commons-lang/apidocs/org/apache/commons/lang3/StringUtils.html">org.apache.commons.lang3.StringUtils </a> 的API说明。其方法强大灵活。都可以使用。   
+```
+      save:
+        to: _this
+        property:
+            _id:
+                script: '100ppi_${StringUtils.substringAfterLast(_this.url, "/")}'
+
+```
+
+
