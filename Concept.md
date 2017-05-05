@@ -47,6 +47,8 @@ gather:
 * marshal: 值为json, csv两种。表示将数据marshal成json或csv。
 * unmarshal: 值为json, csv两种。表示将数据从json或csv unmarshal成数据结构。
 * dataimage: 这个key不需要有值。表示下载网页的时候，网页中的图片以data:image/type;base64的形式嵌入网页中。
+* iterator: 无值。指定为流模式，流模式说明详见 [[Asynchronous]]
+* Deprecated key。一些处理数据的关键字：xpath, regex, script, javascript。这些key作为gather下的key是过时的，建议放在extract关键字下。因为extract下是按顺序执行的。当这些key放在gather关键字下时，其处理顺序是：xpath, regex, script, javascript，与其在文本中的位置无关。
 
 * save: 保存数据到变量或资源中
     * to: 直接写字符串，就是数据名或资源名。如果用了with。这里可以填：_this。表示保存到with指定的变量中。
@@ -55,8 +57,8 @@ gather:
             * resource: resource name。保存到这里指定的资源中
             * filter: 过滤表达式，ture，保存，false，忽略
         
-    * property：将变量结构化，获取字段内容。property的值是一个map。key为字段名，value为处理取值逻辑，可以用script,regex,jsonPath,xpath。
-save to 字符串 例子：
+    * property：将变量结构化，获取字段内容。property的值是一个map。key为字段名，value为处理取值逻辑，可以用extract, script, regex, jsonPath, xpath。
+        * save to 字符串 例子：
 ``` 
       save: 
           to: info
@@ -71,7 +73,7 @@ save to 字符串 例子：
                   script: "36kr"
 ```
 
-save to array 例子：
+        * save to array 例子：  
 
 ```
     save:
@@ -96,5 +98,7 @@ property中字段后可以直接写xpath表达式，也可以有若干子key, �
     - type 指明property的类型取值有： string， int, long, double, float, date, string[], boolean
     - split 对于type为string[]有用，指定字符串分隔符。
     - format 对于type为date有用，指定日期格式，格式语法等同于java.text.SimpleDateFormat。 更近一步，对于月份日时分秒为单个数字的，可看做是前面有0,比如：2014-8-7 可以用yyyy-MM-dd来解析，不会出错。
+    
+    
 # persist 保存
 将变量中的数据保存到指定的资源中
