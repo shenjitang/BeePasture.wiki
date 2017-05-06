@@ -44,8 +44,13 @@ gather:
 上例中对资源 http://36kr.com/newsflashes 进行获取，然后对获取的内容进行处理，先用xpath截取document数中的数据部分。再用script将数据中前面10个字符串删除（得到干净的数据json字符串），再将所有的|符号删除，最后通过json的key: newsflashListnewsflash获取想要的数据。  
 
 * filter: 过滤器。值为脚本，脚本返回true，则通过，返回false则忽略。
-* marshal: 值为json, csv两种。表示将数据marshal成json或csv。
-* unmarshal: 值为json, csv两种。表示将数据从json或csv unmarshal成数据结构。
+* marshal: 值为json, csv两种。表示将数据marshal成json或csv。   
+  * type: 指定marshal的类型，可以选择：json，csv
+  * newline: 每条数据marshal成字符串后是否加换行符。
+  * delimiter： 只对csv起作用，指定分隔符，缺省为英文逗号。
+  * head: 只对csv起作用，指定csv的头。以数组的方式书写。`head: ["id", "name", "title", "price"]`
+* unmarshal: 值为json, csv两种。表示将数据从json或csv unmarshal成数据结构。   
+
 * dataimage: 这个key不需要有值。表示下载网页的时候，网页中的图片以data:image/type;base64的形式嵌入网页中。
 * iterator: 无值。指定为流模式，流模式说明详见 [[Asynchronous]]
 * Deprecated key。一些处理数据的关键字：xpath, regex, script, javascript。这些key作为gather下的key是过时的，建议放在extract关键字下。因为extract下是按顺序执行的。当这些key放在gather关键字下时，其处理顺序是：xpath, regex, script, javascript，与其在文本中的位置无关。
